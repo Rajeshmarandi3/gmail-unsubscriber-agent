@@ -1,17 +1,16 @@
 {
   "manifest_version": 3,
-  "name": "Smart Gmail Unsubscriber",
+  "name": "Smart Gmail Unsubscriber (Local MVP)",
   "version": "1.0.0",
-  "description": "AI-powered tool to identify and score newsletter subscriptions in Gmail.",
+  "description": "AI-powered tool to identify and score newsletter subscriptions in Gmail using local processing.",
   "permissions": [
     "activeTab",
-    "identity",
     "storage",
     "scripting"
   ],
   "host_permissions": [
     "https://mail.google.com/*",
-    "https://gmail.googleapis.com/*"
+    "http://localhost:3000/*"
   ],
   "background": {
     "service_worker": "src/background.ts",
@@ -27,12 +26,5 @@
   "options_ui": {
     "page": "index.html",
     "open_in_tab": true
-  },
-  "oauth2": {
-    "client_id": "REPLACE_WITH_YOUR_CLIENT_ID",
-    "scopes": [
-      "https://www.googleapis.com/auth/gmail.readonly",
-      "https://www.googleapis.com/auth/gmail.modify"
-    ]
   }
 }
